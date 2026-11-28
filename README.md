@@ -23,3 +23,4 @@ The site and API are public and have no authentication. The dashboard is current
 
 Use Python 3.10 or newer and Node.js 22.12 or newer. Install Python dependencies with `pip install -r requirements.txt`, then run `python main.py`. In `my-app`, run `npm ci` followed by `npm run dev`. By default the frontend uses `http://localhost:5001` and the API allows `http://localhost:5173`. If Vite uses a different port, set `CORS_ORIGINS` to its exact origin before starting Flask. Set `VITE_API_URL` before starting Vite to use a different API.# Telescope
 # Telescope
+# Telescope
