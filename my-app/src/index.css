@@ -1,20 +1,30 @@
+/* Establish the default type and colors for the document. */
 :root {
+  /* Prefer the platform's UI font with portable fallbacks. */
   font-family: system-ui, 'Segoe UI', sans-serif;
+  /* Set the default text color. */
   color: #1e293b;
+  /* Set the page background color. */
   background: #f5f7fb;
+  /* Avoid synthesizing missing font styles. */
   font-synthesis: none;
+  /* Favor legibility in text rendering. */
   text-rendering: optimizeLegibility;
+  /* Smooth fonts in supporting WebKit-based browsers. */
   -webkit-font-smoothing: antialiased;
 }
 
+/* Include padding and borders in every element's declared dimensions. */
 * {
   box-sizing: border-box;
 }
 
+/* Remove the browser's default page margin. */
 body {
   margin: 0;
 }
 
+/* Ensure the React mount point fills at least the viewport height. */
 #root {
   min-height: 100vh;
 }

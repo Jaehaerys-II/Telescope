@@ -17,7 +17,7 @@ The React dashboard and Flask API are separate services. Push this project to a 
 3. Set `CORS_ORIGINS=https://YOUR-SITE.onrender.com` on the web service, using the static site's exact HTTPS origin without a trailing slash. Save and redeploy the web service. For multiple frontend origins, separate them with commas.
 4. Open the static site's URL and verify that the dashboard loads. Share that URL. Push updates to the connected GitHub branch to trigger new deployments; frontend environment variables are embedded at build time and require a frontend rebuild when changed.
 
-The site and API are public and have no authentication. The dashboard is currently the only available screen; do not use this deployment for sensitive financial data. Render's free services may sleep when idle.
+The site and API are public and have no authentication. Menu sections currently show introductory text only; do not use this deployment for sensitive financial data. Render's free services may sleep when idle.
 
 ## Local development
 

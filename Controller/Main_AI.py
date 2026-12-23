@@ -1,17 +1,17 @@
-import os
-import sys
-from flask import Flask, jsonify
-from flask_cors import CORS
-from datetime import datetime
-from pathlib import Path
+import os  # Read environment-based configuration.
+import sys  # Adjust the import path for direct execution.
+from flask import Flask, jsonify  # Create the web app and JSON responses.
+from flask_cors import CORS  # Configure cross-origin access.
+from datetime import datetime  # Make datetime available to this module.
+from pathlib import Path  # Resolve the project root from this file.
 
 # Ensure project root is in sys.path when running Controller/Main_AI.py directly
-project_root = str(Path(__file__).resolve().parent.parent)
-if project_root not in sys.path:
-    sys.path.insert(0, project_root)
+project_root = str(Path(__file__).resolve().parent.parent)  # Resolve the parent of Controller.
+if project_root not in sys.path:  # Avoid adding the root more than once.
+    sys.path.insert(0, project_root)  # Allow project imports when launched directly.
 
-from Controller.Finance import Finance
-from View.Dashboard import Dashboard
+from Controller.Finance import Finance  # Provide the finance menu and its labels.
+from View.Dashboard import Dashboard  # Provide dashboard data and greeting.
 # from Controller.Income import Income
 # from Controller.Expenses import Expenses
 # from Controller.Saving import Saving
@@ -20,15 +20,15 @@ from View.Dashboard import Dashboard
 # from View.Dashboard import Dashboard
 
 
-class Main_AI:
-    def __init__(self):
-        self.finance = Finance()
+class Main_AI:  # Wrap the command-line finance menu.
+    def __init__(self):  # Initialize the controller and run flag.
+        self.finance = Finance()  # Create the finance controller.
         # self.income_service = Income()
         # self.expenses_service = Expenses()
         # self.saving_service = Saving()
         # self.investments_service = Investments()
         # self.dashboard = Dashboard()
-        self.running = True
+        self.running = True  # Allow the menu loop to execute.
 
     # def handle_add_job(self):
     #     print("\n--- Add New Job Position ---")
@@ -102,33 +102,33 @@ class Main_AI:
     #         print(f"  [{idx}] Company: {job.get_company()} | Title: {job.get_title()} | "
     #               f"Rate: ${job.get_rate():.2f} | Start Date: {job.get_start_date()}")
 
-    def run(self):
+    def run(self):  # Run the finance menu while the flag is set.
         # self.dashboard.display_header()
-        while self.running:
-            self.finance.main_menu()
-            self.running = False
-app = Flask(__name__)
-CORS(app, origins=[origin.strip() for origin in os.environ.get(
-    "CORS_ORIGINS", "http://localhost:5173"
-).split(",") if origin.strip()])
+        while self.running:  # Check whether another menu iteration is allowed.
+            self.finance.main_menu()  # Handle one finance selection.
+            self.running = False  # Stop after that selection.
+app = Flask(__name__)  # Create the shared Flask application.
+CORS(app, origins=[origin.strip() for origin in os.environ.get(  # Configure allowed origins from the environment.
+    "CORS_ORIGINS", "http://localhost:5173"  # Default to the local frontend.
+).split(",") if origin.strip()])  # Split, trim, and discard empty origins.
 
-@app.get("/greeting")
-def greeting():
-    return jsonify(message=Dashboard().greeting())
+@app.get("/greeting")  # Register the greeting endpoint.
+def greeting():  # Build a greeting response.
+    return jsonify(message=Dashboard().greeting())  # Return the dashboard greeting as JSON.
 
-@app.get("/dashboard")
-def dashboard():
-    dashboard = Dashboard()
-    return jsonify(
-        app_name=dashboard.app_name,
-        app_tag=dashboard.app_tag,
-        menu=[{"id": key, "label": value} for key, value in Finance.MENU_OPTIONS.items()],
+@app.get("/dashboard")  # Register the dashboard metadata endpoint.
+def dashboard():  # Build the dashboard response.
+    dashboard = Dashboard()  # Obtain the display metadata.
+    return jsonify(  # Serialize the metadata and menu as JSON.
+        app_name=dashboard.app_name,  # Include the displayed application name.
+        app_tag=dashboard.app_tag,  # Include the displayed tagline.
+        menu=[{"id": key, "label": value} for key, value in Finance.MENU_OPTIONS.items()],  # Convert menu entries to objects.
     )
 
-def main_ai():
+def main_ai():  # Start the web server entry point.
     #app = Main_AI()
     #app.run()
-    app.run(port=5001)
+    app.run(port=5001)  # Serve the Flask app on port 5001.
 
-if __name__ == "__main__":
-    main_ai()
+if __name__ == "__main__":  # Only start the server when run as a script.
+    main_ai()  # Invoke the entry point.

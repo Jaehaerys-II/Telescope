@@ -1,106 +1,174 @@
+/* Keep the application shell at least as tall as the viewport. */
 .app-shell {
+  /* Allow longer content to grow beyond the viewport. */
   min-height: 100vh;
 }
 
+/* Arrange the title and profile across the top bar. */
 .app-header {
+  /* Place header children in a row. */
   display: flex;
+  /* Push the title and profile to opposite sides. */
   justify-content: space-between;
+  /* Align header children vertically. */
   align-items: center;
+  /* Keep space between the header children. */
   gap: 24px;
+  /* Inset the header content. */
   padding: 20px 32px;
+  /* Separate the header from the page background. */
   background: #fff;
+  /* Draw a subtle divider below the header. */
   border-bottom: 1px solid #e2e8f0;
 }
 
+/* Style the application name in the header. */
 .app-header h1 {
+  /* Remove the browser's default heading margins. */
   margin: 0;
+  /* Set the main title size. */
   font-size: 24px;
 }
 
+/* Style the tagline below the application name. */
 .app-header p {
+  /* Add a small gap above the tagline only. */
   margin: 4px 0 0;
+  /* Use a muted text color. */
   color: #64748b;
+  /* Keep the tagline smaller than the title. */
   font-size: 14px;
 }
 
+/* Keep the profile label compact and subdued. */
 .profile {
+  /* Give the label a muted foreground. */
   color: #475569;
+  /* Prevent the label from wrapping across lines. */
   white-space: nowrap;
 }
 
+/* Place navigation beside the dashboard on wider screens. */
 .app-body {
+  /* Lay out sidebar and content horizontally. */
   display: flex;
+  /* Fill the remaining viewport beneath the header. */
   min-height: calc(100vh - 82px);
 }
 
+/* Give the navigation a fixed-width column. */
 .sidebar {
+  /* Set the sidebar's desktop width. */
   width: 220px;
+  /* Prevent flex layout from shrinking the sidebar. */
   flex-shrink: 0;
+  /* Inset the navigation entries. */
   padding: 24px 12px;
+  /* Match the header's white surface. */
   background: #fff;
+  /* Separate the sidebar from the content. */
   border-right: 1px solid #e2e8f0;
 }
 
+/* Remove the browser's default list styling from navigation. */
 .sidebar ul {
+  /* Hide list markers. */
   list-style: none;
+  /* Remove default outer spacing. */
   margin: 0;
+  /* Remove default list indentation. */
   padding: 0;
 }
 
+/* Give each menu label a consistent clickable-looking area. */
 .menu-item {
+  /* Let the label occupy the available row width. */
   display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  /* Provide space around the label. */
   padding: 10px 12px;
+  /* Round the highlight corners. */
   border-radius: 6px;
 }
 
+/* Highlight the entry representing the current page. */
 .menu-item.active {
+  /* Add a pale background to the selected entry. */
   background: #e8efff;
+  /* Use a darker blue for the selected label. */
   color: #284a92;
+  /* Emphasize the current page text. */
   font-weight: 600;
 }
 
-.menu-item.unavailable {
-  color: #64748b;
-}
 
+/* Inset the dashboard content from the surrounding layout. */
 .main-content {
+  /* Use generous desktop spacing. */
   padding: 32px;
 }
 
+/* Control spacing beneath the dashboard heading. */
 .main-content h2 {
+  /* Keep only a bottom margin. */
   margin: 0 0 12px;
 }
 
+/* Align dashboard body text without default paragraph margins. */
 .main-content p {
+  /* Remove all default paragraph margins. */
   margin: 0;
 }
 
+/* Give loading and error messages room around their text. */
 .status {
+  /* Match the desktop content inset. */
   padding: 32px;
 }
 
+/* Adapt the layout for narrow screens. */
 @media (max-width: 600px) {
+  /* Reduce header spacing on mobile. */
   .app-header {
+    /* Apply a smaller uniform inset. */
     padding: 16px;
   }
 
+  /* Stack navigation above the content. */
   .app-body {
+    /* Switch the flex direction to vertical. */
     flex-direction: column;
   }
 
+  /* Turn the sidebar into a full-width navigation strip. */
   .sidebar {
+    /* Span the available width. */
     width: 100%;
+    /* Remove the desktop's vertical divider. */
     border-right: 0;
+    /* Separate navigation from content horizontally instead. */
     border-bottom: 1px solid #e2e8f0;
+    /* Use a smaller mobile inset. */
     padding: 12px;
   }
 
+  /* Arrange menu entries in rows on narrow screens. */
   .sidebar ul {
+    /* Lay out list items horizontally. */
     display: flex;
+    /* Allow entries to flow onto additional rows. */
     flex-wrap: wrap;
   }
 
+  /* Reduce the content inset on mobile. */
   .main-content {
+    /* Use less horizontal space than on desktop. */
     padding: 24px 16px;
   }
 }
