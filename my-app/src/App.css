@@ -107,6 +107,14 @@
   font-weight: 600;
 }
 
+.nav-descriptor {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
 /* Inset the dashboard content from the surrounding layout. */
 .main-content {
   /* Use generous desktop spacing. */
@@ -126,8 +134,9 @@
 }
 
 /* Separate the section summary from its detailed description. */
-.main-content .section-descriptor {
-  margin-bottom: 12px;
+.main-content .section-status {
+  margin-top: 16px;
+  color: #64748b;
 }
 
 /* Give loading and error messages room around their text. */

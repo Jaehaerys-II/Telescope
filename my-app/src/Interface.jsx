@@ -7,7 +7,7 @@ import './App.css'
 const apiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5001').replace(/\/$/, '')
 
 const descriptions = {
-  0: 'A general view of your finances, pulled from every section, net worth included. Choose what information appears and in what order.',
+  0: 'A general view of your finances, pulled from every section, net worth included. Choose which widgets appear and in what order.',
   1: 'Record your jobs, hours, and pay rates, plus any other money coming in, including investment earnings. Log big changes here so your projections stay accurate.',
   2: "Set a target for each goal, track what you've saved, and see the monthly amount needed to get there.",
   3: 'Every expense in one place, split into fixed recurring (bills), flex recurring (food), and one-offs. See which category costs the most and where to cut back.',
@@ -68,6 +68,9 @@ function Interface() {
   if (!dashboard) return <p className="status">Loading dashboard…</p>
 
   const selectedItem = dashboard.menu.find((item) => item.id === selectedId) || dashboard.menu[0]
+  const sectionName = (item) => item.id === 7 ? 'Investments' : item.label
+  const menuOrder = [0, 1, 3, 2, 4, 7, 5, 6]
+  const menu = [...dashboard.menu].sort((a, b) => menuOrder.indexOf(a.id) - menuOrder.indexOf(b.id))
 
   // Render the application shell once dashboard data is available.
   return (
@@ -84,7 +87,7 @@ function Interface() {
         {/* List the backend's menu entries in the main navigation. */}
         <nav className="sidebar" aria-label="Main menu">
           <ul>
-            {dashboard.menu.map((item) => (
+            {menu.map((item) => (
               <li key={item.id}>
                 <button
                   type="button"
@@ -92,7 +95,8 @@ function Interface() {
                   aria-current={item.id === selectedItem?.id ? 'page' : undefined}
                   onClick={() => setSelectedId(item.id)}
                 >
-                  {item.label}
+                  <span>{sectionName(item)}</span>
+                  {navDescriptors[item.id] && <span className="nav-descriptor">{navDescriptors[item.id]}</span>}
                 </button>
               </li>
             ))}
@@ -101,9 +105,9 @@ function Interface() {
         {/* Keep the current dashboard content separate from navigation. */}
         <main className="main-content">
           {selectedItem && <>
-            <h2>{selectedItem.label}</h2>
-            {navDescriptors[selectedItem.id] && <p className="section-descriptor">{navDescriptors[selectedItem.id]}</p>}
+            <h2>{sectionName(selectedItem)}</h2>
             <p>{descriptions[selectedItem.id] || `Explore ${selectedItem.label}.`}</p>
+            <p className="section-status">These features are planned and are not yet available in the web app.</p>
           </>}
         </main>
       </div>
