@@ -96,7 +96,6 @@ function Interface() {
                   onClick={() => setSelectedId(item.id)}
                 >
                   <span>{sectionName(item)}</span>
-                  {navDescriptors[item.id] && <span className="nav-descriptor">{navDescriptors[item.id]}</span>}
                 </button>
               </li>
             ))}
@@ -106,6 +105,7 @@ function Interface() {
         <main className="main-content">
           {selectedItem && <>
             <h2>{sectionName(selectedItem)}</h2>
+            {navDescriptors[selectedItem.id] && <p className="section-descriptor">{navDescriptors[selectedItem.id]}</p>}
             <p>{descriptions[selectedItem.id] || `Explore ${selectedItem.label}.`}</p>
             <p className="section-status">These features are planned and are not yet available in the web app.</p>
           </>}
