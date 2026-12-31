@@ -11,6 +11,8 @@ if project_root not in sys.path:  # Avoid adding the root more than once.
     sys.path.insert(0, project_root)  # Allow project imports when launched directly.
 
 from Controller.Finance import Finance  # Provide the finance menu and its labels.
+from Controller.Investments import Investments
+from Controller.JobPosition import JobPosition
 from View.Dashboard import Dashboard  # Provide dashboard data and greeting.
 # from Controller.Income import Income
 # from Controller.Expenses import Expenses
@@ -23,6 +25,10 @@ from View.Dashboard import Dashboard  # Provide dashboard data and greeting.
 class Main_AI:  # Wrap the command-line finance menu.
     def __init__(self):  # Initialize the controller and run flag.
         self.finance = Finance()  # Create the finance controller.
+        self.income_service = self.finance.income
+        self.expenses_service = self.finance.expenses
+        self.saving_service = self.finance.savings
+        self.investments_service = Investments()
         # self.income_service = Income()
         # self.expenses_service = Expenses()
         # self.saving_service = Saving()
@@ -101,6 +107,41 @@ class Main_AI:  # Wrap the command-line finance menu.
     #     for idx, job in enumerate(self.finance.jobs, start=1):
     #         print(f"  [{idx}] Company: {job.get_company()} | Title: {job.get_title()} | "
     #               f"Rate: ${job.get_rate():.2f} | Start Date: {job.get_start_date()}")
+
+    def handle_add_job(self):
+        try:
+            fields = self.income_service.new_job()
+            job = JobPosition(*fields)
+        except ValueError as exc:
+            print(f"Error adding job position: {exc}")
+            return None
+        self.finance.jobs.append(job)
+        return job
+
+    def handle_calculate_income(self):
+        if not self.finance.jobs:
+            print("No job positions recorded.")
+            return None
+        self.handle_list_jobs()
+        try:
+            choice = int(input("Select job position: ").strip())
+            if not 1 <= choice <= len(self.finance.jobs):
+                raise ValueError("Invalid job selection.")
+            start = datetime.strptime(input("Pay period start (YYYY-MM-DD): ").strip(), "%Y-%m-%d")
+            end = datetime.strptime(input("Pay period end (YYYY-MM-DD): ").strip(), "%Y-%m-%d")
+            hours = float(input("Hours worked: ").strip())
+            pay = self.income_service.calculate_pay(self.finance.jobs[choice - 1], start, end, hours)
+        except ValueError as exc:
+            print(f"Input error: {exc}")
+            return None
+        print(f"Gross pay: ${pay:.2f}")
+        return pay
+
+    def handle_list_jobs(self):
+        if not self.finance.jobs:
+            print("No job positions recorded.")
+        for index, job in enumerate(self.finance.jobs, start=1):
+            print(f"[{index}] {job.get_title()} at {job.get_company()} ({job.get_pay()} {job.get_rate()})")
 
     def run(self):  # Run the finance menu while the flag is set.
         # self.dashboard.display_header()

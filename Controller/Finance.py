@@ -16,7 +16,8 @@ class Finance:  # Coordinate the top-level finance menu and controllers.
         3: "Expenses",  # Expenses selection.
         4: "Debt Management",  # Debt selection.
         5: "Planning",  # Planning selection.
-        6: "Projecting"  # Projecting selection.
+        6: "Projecting",  # Projecting selection.
+        7: "Investing"  # Investing selection.
     }
 
     def __init__(self):  # Create the controllers used by this instance.
@@ -24,6 +25,7 @@ class Finance:  # Coordinate the top-level finance menu and controllers.
         self.savings = Saving()  # Initialize savings state.
         self.expenses = Expenses()  # Initialize expense state.
         self.dashboard = Dashboard()  # Initialize the menu interface.
+        self.jobs = []  # Store jobs added through the controller.
 
     def main_menu(self):  # Handle one top-level selection.
         command = self.dashboard.display_menu(self.MENU_OPTIONS)  # Read the displayed menu's response.
@@ -53,6 +55,9 @@ class Finance:  # Coordinate the top-level finance menu and controllers.
                 return  # Finish this menu call.
             case '6':  # Projecting placeholder.
                 print('you selected projecting')  # projecting
+                return  # Finish this menu call.
+            case '7':  # Investing placeholder.
+                print('you selected investing')  # Acknowledge the selection.
                 return  # Finish this menu call.
             case _:  # Anything not matching a listed string.
                 print("Invalid command. Please try again.")  # Report an unsupported response.

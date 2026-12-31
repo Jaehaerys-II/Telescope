@@ -100,8 +100,10 @@ class TestFinanceApp(unittest.TestCase):
         dashboard = Dashboard()
         # Ensure the header can be displayed.
         dashboard.display_header()
-        # Ensure the menu can be displayed.
-        dashboard.display_menu()
+        # Ensure the menu displays its choices and returns the entered command.
+        with patch("builtins.input", return_value="1"), patch("builtins.print") as output:
+            self.assertEqual(dashboard.display_menu({1: "Income"}), "1")
+            output.assert_any_call("  [1] Income")
         # Ensure an arbitrary message can be displayed.
         dashboard.show_message("Test message")
 
@@ -109,15 +111,15 @@ class TestFinanceApp(unittest.TestCase):
         with patch("builtins.input", return_value="1"):
             # Read and parse the mocked input.
             cmd = dashboard.get_command()
-            # Numeric input should become an integer.
-            self.assertEqual(cmd, 1)
+            # Commands remain strings for the finance menu.
+            self.assertEqual(cmd, "1")
 
         # Simulate entering a nonnumeric command.
         with patch("builtins.input", return_value="invalid"):
             # Read the invalid input through the same parser.
             cmd = dashboard.get_command()
-            # Invalid input should produce the sentinel command.
-            self.assertEqual(cmd, -1)
+            # The menu receives invalid input unchanged for dispatch.
+            self.assertEqual(cmd, "invalid")
 
     # Exercise controller initialization and an interactive job workflow.
     def test_main_controller_flow(self):
@@ -137,7 +139,7 @@ class TestFinanceApp(unittest.TestCase):
         self.assertIsInstance(app.investments_service, Investments)
 
         # Test adding a job via mock input
-        with patch("builtins.input", side_effect=["Tech Inc", "Dev", "$45", "45", "2025-02-01"]):
+        with patch("builtins.input", side_effect=["Tech Inc", "Dev", "45", "Hourly", "2025-02-01"]):
             # Consume the supplied job details through the controller.
             job = app.handle_add_job()
             # A job should have been created.
@@ -148,17 +150,40 @@ class TestFinanceApp(unittest.TestCase):
         # Test calculate income via mock input
         with patch("builtins.input", side_effect=["1", "2025-02-01", "2025-02-15", "40"]):
             # Select the job and calculate pay for the supplied period and hours.
-            app.handle_calculate_income()
+            self.assertEqual(app.handle_calculate_income(), 1800.0)
 
         # Test list jobs
         app.handle_list_jobs()
 
-        # Test handling exit command
+        # The controller handles one menu selection and then stops.
         with patch("builtins.input", return_value="0"):
-            # Run the controller loop with the exit command as input.
+            # Run the controller loop with the Dashboard selection.
             app.run()
-            # Exiting should clear the running flag.
+            # Completing the selection clears the running flag.
             self.assertFalse(app.running)
+
+    def test_income_edge_cases(self):
+        income = Income()
+        start = datetime(2025, 1, 1)
+        job = JobPosition("Acme", "Engineer", 25.5, "Hourly", "2025-01-01")
+        self.assertEqual(income.calculate_pay(job, start, start, 2), 51.0)
+        self.assertEqual(income.calculate_pay(job, start, start, 0), 0)
+        for hours in (-1, float("nan"), float("inf"), True, "40"):
+            with self.subTest(hours=hours), self.assertRaises(ValueError):
+                income.calculate_pay(job, start, start, hours)
+        job.set_rate("Salary")
+        with self.assertRaises(ValueError):
+            income.calculate_pay(job, start, start, 40)
+
+    def test_job_workflow_rejects_invalid_input(self):
+        app = Main_AI()
+        with patch("builtins.input", side_effect=["Acme", "Engineer", "invalid"]):
+            self.assertIsNone(app.handle_add_job())
+        self.assertEqual(app.finance.jobs, [])
+        self.assertIsNone(app.handle_calculate_income())
+        app.finance.jobs.append(JobPosition("Acme", "Engineer", 25, "Hourly", "2025-01-01"))
+        with patch("builtins.input", return_value="0"):
+            self.assertIsNone(app.handle_calculate_income())
 
 
 # Allow this file to run independently as a unittest module.

@@ -7,13 +7,25 @@ import './App.css'
 const apiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5001').replace(/\/$/, '')
 
 const descriptions = {
-  0: "You're on the dashboard.",
-  1: 'View information about your income.',
-  2: 'View information about your savings.',
-  3: 'View information about your expenses.',
-  4: 'Explore debt management.',
-  5: 'Explore your financial planning.',
-  6: 'Explore financial projections.',
+  0: 'A general view of your finances, pulled from every section, net worth included. Choose what information appears and in what order.',
+  1: 'Record your jobs, hours, and pay rates, plus any other money coming in, including investment earnings. Log big changes here so your projections stay accurate.',
+  2: "Set a target for each goal, track what you've saved, and see the monthly amount needed to get there.",
+  3: 'Every expense in one place, split into fixed recurring (bills), flex recurring (food), and one-offs. See which category costs the most and where to cut back.',
+  4: "See each debt's balance and interest rate, and follow a payoff plan that shows the order and the date each one is cleared.",
+  5: 'Set long-term goals and map the path to them, with an AI assistant to help you plan.',
+  6: 'A long-range view built from your actual data, monthly by default with custom periods. It shows your trajectory and where it falls short of your plan.',
+  7: 'Link your investment accounts to follow value, returns, and allocation. Investing in-app comes later.',
+}
+
+const navDescriptors = {
+  0: 'See where you stand across every section, arranged the way you want.',
+  1: 'Track everything that comes in, mostly from your jobs and pay.',
+  2: "See how much you've put away for each goal and what it takes to reach it.",
+  3: 'See everything that goes out: bills, everyday spending, and one-offs.',
+  4: 'See what you owe and when each balance hits zero.',
+  5: 'Decide where you want to be and what it takes to get there.',
+  6: 'See where your current habits will take you, month by month.',
+  7: "See what your holdings are worth, how they've performed, and how they're split.",
 }
 
 // Fetch and render the dashboard supplied by the backend.
@@ -90,6 +102,7 @@ function Interface() {
         <main className="main-content">
           {selectedItem && <>
             <h2>{selectedItem.label}</h2>
+            {navDescriptors[selectedItem.id] && <p className="section-descriptor">{navDescriptors[selectedItem.id]}</p>}
             <p>{descriptions[selectedItem.id] || `Explore ${selectedItem.label}.`}</p>
           </>}
         </main>

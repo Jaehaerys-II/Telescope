@@ -19,6 +19,10 @@ from View.Dashboard import Dashboard
 
 # Cover the dashboard endpoint and its cross-origin policy.
 class TestDashboardApi(unittest.TestCase):
+    def test_dashboard_includes_investing(self):
+        response = app.test_client().get("/dashboard")
+        self.assertIn({"id": 7, "label": "Investing"}, response.get_json()["menu"])
+
     # Check that a configured allowlist excludes every other origin.
     def test_configured_origins_allow_only_selected_sites(self):
         # Import the app in a fresh process and check allowed and rejected origins.

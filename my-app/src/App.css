@@ -107,7 +107,6 @@
   font-weight: 600;
 }
 
-
 /* Inset the dashboard content from the surrounding layout. */
 .main-content {
   /* Use generous desktop spacing. */
@@ -124,6 +123,11 @@
 .main-content p {
   /* Remove all default paragraph margins. */
   margin: 0;
+}
+
+/* Separate the section summary from its detailed description. */
+.main-content .section-descriptor {
+  margin-bottom: 12px;
 }
 
 /* Give loading and error messages room around their text. */
