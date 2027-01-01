@@ -14,6 +14,7 @@ from Controller.Finance import Finance  # Provide the finance menu and its label
 from Controller.Investments import Investments
 from Controller.JobPosition import JobPosition
 from View.Dashboard import Dashboard  # Provide dashboard data and greeting.
+from Model.repository import SQLiteFinanceRepository
 # from Controller.Income import Income
 # from Controller.Expenses import Expenses
 # from Controller.Saving import Saving
@@ -152,6 +153,27 @@ app = Flask(__name__)  # Create the shared Flask application.
 CORS(app, origins=[origin.strip() for origin in os.environ.get(  # Configure allowed origins from the environment.
     "CORS_ORIGINS", "http://localhost:5173"  # Default to the local frontend.
 ).split(",") if origin.strip()])  # Split, trim, and discard empty origins.
+
+app.config['DATABASE_PATH'] = os.environ.get('FINANCE_DATABASE_PATH', str(Path(app.instance_path) / 'finance.sqlite3'))
+app.config['FINANCE_REPOSITORY_FACTORY'] = lambda: SQLiteFinanceRepository(app.config['DATABASE_PATH'])
+
+
+@app.cli.command('seed-demo')
+def seed_demo():
+    """Add the fictional demo user once without replacing existing records."""
+    from Model.demo_data import generate_demo_data
+    import click
+    created = app.config['FINANCE_REPOSITORY_FACTORY']().seed_demo(generate_demo_data())
+    click.echo('Demo data created.' if created else 'Demo user already exists; no changes made.')
+
+
+@app.get('/api/demo')
+def demo_data():
+    repository = app.config['FINANCE_REPOSITORY_FACTORY']()
+    user = repository.get_user('demo-user')
+    if user is None:
+        return jsonify(error='Demo data has not been seeded.'), 404
+    return jsonify(user=user, income=repository.list_income(user['id']), expenses=repository.list_expenses(user['id']))
 
 @app.get("/greeting")  # Register the greeting endpoint.
 def greeting():  # Build a greeting response.

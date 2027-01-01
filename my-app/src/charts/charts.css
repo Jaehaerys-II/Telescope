@@ -1,0 +1,14 @@
+.finance-chart { margin: 1.5rem 0; min-width: 0; }
+.finance-chart figcaption { font-size: 1.15rem; font-weight: 700; }
+.finance-chart__scroll { overflow-x: auto; }
+.finance-chart__plot { display: flex; align-items: end; gap: .75rem; height: 18rem; padding: 1rem 0; min-width: 32rem; }
+.finance-chart__column { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: end; height: 100%; min-width: 4rem; text-align: center; }
+.finance-chart__column > span, .finance-chart__column > small { font-size: .75rem; }
+.finance-chart__bar, .finance-chart__stack { width: 70%; max-width: 4rem; }
+.finance-chart__bar { background: #315b8a; }
+.finance-chart__legend { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; }
+.finance-chart__legend li { display: flex; align-items: center; gap: .35rem; }
+.finance-chart__legend span { width: .8rem; height: .8rem; }
+.finance-chart__table { border-collapse: collapse; margin-top: 1rem; text-align: left; }
+.finance-chart__table caption { text-align: left; font-weight: 600; }
+.finance-chart__table th, .finance-chart__table td { border-bottom: 1px solid #999; padding: .35rem .75rem; white-space: nowrap; }

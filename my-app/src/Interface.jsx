@@ -1,5 +1,6 @@
 // Hooks manage the dashboard request and the component's loading state.
 import { useEffect, useState } from 'react'
+import { IncomeChart, ExpensesChart } from './charts'
 // Load the styles for the dashboard layout.
 import './App.css'
 
@@ -35,6 +36,9 @@ function Interface() {
   // Track connection failures separately from the dashboard data.
   const [error, setError] = useState(false)
   const [selectedId, setSelectedId] = useState(0)
+  const [demoEnabled, setDemoEnabled] = useState(false)
+  const [demo, setDemo] = useState(null)
+  const [demoStatus, setDemoStatus] = useState('idle')
 
   // Start one request for each mounted instance of the component.
   useEffect(() => {
@@ -62,6 +66,21 @@ function Interface() {
     return () => controller.abort()
   }, [])
 
+  useEffect(() => {
+    if (!demoEnabled) return
+    const controller = new AbortController()
+    fetch(`${apiUrl}/api/demo`, { signal: controller.signal })
+      .then((response) => {
+        if (controller.signal.aborted) return null
+        if (response.status === 404) { setDemoStatus('empty'); return null }
+        if (!response.ok) throw new Error('Request failed')
+        return response.json()
+      })
+      .then((data) => { if (data && !controller.signal.aborted) { setDemo(data); setDemoStatus('ready') } })
+      .catch((error) => { if (error.name !== 'AbortError') setDemoStatus('error') })
+    return () => controller.abort()
+  }, [demoEnabled])
+
   // Announce connection failures to assistive technology.
   if (error) return <p className="status" role="alert">Could not connect to Python. Make sure the server is running.</p>
   // Show a placeholder until the server supplies dashboard data.
@@ -81,7 +100,19 @@ function Interface() {
           <h1>{dashboard.app_name}</h1>
           <p>{dashboard.app_tag}</p>
         </div>
-        <span className="profile">user profile</span>
+        <details className="profile">
+          <summary>user profile</summary>
+          <div className="profile-menu">
+            <label>
+              <input type="checkbox" checked={demoEnabled} onChange={(event) => {
+                setDemoEnabled(event.target.checked)
+                setDemo(null)
+                setDemoStatus(event.target.checked ? 'loading' : 'idle')
+              }} />
+              Demo data
+            </label>
+          </div>
+        </details>
       </header>
       <div className="app-body">
         {/* List the backend's menu entries in the main navigation. */}
@@ -107,7 +138,20 @@ function Interface() {
             <h2>{sectionName(selectedItem)}</h2>
             {navDescriptors[selectedItem.id] && <p className="section-descriptor">{navDescriptors[selectedItem.id]}</p>}
             <p>{descriptions[selectedItem.id] || `Explore ${selectedItem.label}.`}</p>
-            <p className="section-status">These features are planned and are not yet available in the web app.</p>
+            {[0, 1, 3].includes(selectedItem.id) ? <section className="demo-data">
+              {!demoEnabled && <p className="section-status">Turn on demo data in user profile to explore the fictional charts.</p>}
+              {demoEnabled && <>
+              <h3>Fictional demo data{demo && ` — ${demo.user.name}`}</h3>
+              {demoStatus === 'loading' && <p>Loading demo data…</p>}
+              {demoStatus === 'empty' && <p>Demo data is not loaded. Run the seed command described in the README.</p>}
+              {demoStatus === 'error' && <p role="alert">Could not load demo data.</p>}
+              {demo && <>
+                <p>Example data only. Income is shown after a fictional 15% tax.</p>
+                {(selectedItem.id === 0 || selectedItem.id === 1) && <IncomeChart records={demo.income} />}
+                {(selectedItem.id === 0 || selectedItem.id === 3) && <ExpensesChart records={demo.expenses} />}
+              </>}
+              </>}
+            </section> : <p className="section-status">These features are planned and are not yet available in the web app.</p>}
           </>}
         </main>
       </div>

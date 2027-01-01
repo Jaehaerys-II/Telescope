@@ -46,6 +46,29 @@
   color: #475569;
   /* Prevent the label from wrapping across lines. */
   white-space: nowrap;
+  position: relative;
+}
+
+.profile summary {
+  cursor: pointer;
+}
+
+.profile-menu {
+  position: absolute;
+  right: 0;
+  z-index: 1;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px #0002;
+}
+
+.profile-menu label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
 }
 
 /* Place navigation beside the dashboard on wider screens. */
@@ -111,6 +134,8 @@
 .main-content {
   /* Use generous desktop spacing. */
   padding: 32px;
+  min-width: 0;
+  flex: 1;
 }
 
 /* Control spacing beneath the dashboard heading. */
@@ -133,6 +158,14 @@
 .main-content .section-status {
   margin-top: 16px;
   color: #64748b;
+}
+
+.demo-data {
+  margin-top: 24px;
+}
+
+.demo-data li {
+  margin-bottom: 6px;
 }
 
 /* Give loading and error messages room around their text. */
